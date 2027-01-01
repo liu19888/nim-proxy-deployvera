@@ -6,7 +6,7 @@ Deploy using this Dockerfile on port **8000**. The container runs as UID/GID 100
 
 ## Private runtime configuration
 
-Set `NIM_BOOTSTRAP_B64` to base64-encoded upstream `StoredConfig` JSON through the hosting platform's private environment variables. Do not put actual keys, passwords, configuration stores, or history in this repository. The seed requires a superuser, NVIDIA API keys, and keyed client authentication; the instance is never left open for a first-visitor claim.
+Set `NIM_BOOTSTRAP_B64` to base64-encoded upstream `StoredConfig` JSON through the hosting platform's private environment variables. For larger seeds, split the encoded string into consecutive `NIM_BOOTSTRAP_PART_01`, `NIM_BOOTSTRAP_PART_02`, … variables; the bootstrap concatenates them in order. Do not put actual keys, passwords, configuration stores, or history in this repository. The seed requires a superuser, NVIDIA API keys, and keyed client authentication; the instance is never left open for a first-visitor claim.
 
 On the first boot the bootstrap writes `/data/config.json` with mode 0600. On later boots an existing configuration is retained unchanged, including changes made through the upstream dashboard. Set a real persistent storage mount for `/data` when the hosting plan supports it; otherwise redeployment may restore only the original environment seed and lose subsequent configuration changes and history. Keep private off-platform backups.
 

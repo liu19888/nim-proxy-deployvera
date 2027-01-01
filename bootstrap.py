@@ -34,9 +34,22 @@ def initialize(data_dir: Path, encoded: str | None) -> bool:
     return True
 
 
+def read_seed_environment() -> str | None:
+    encoded = os.environ.pop("NIM_BOOTSTRAP_B64", None)
+    if encoded:
+        return encoded
+    parts = []
+    for index in range(1, 33):
+        part = os.environ.pop(f"NIM_BOOTSTRAP_PART_{index:02d}", None)
+        if part is None:
+            break
+        parts.append(part)
+    return "".join(parts) or None
+
+
 if __name__ == "__main__":
     data_dir = Path(os.environ.get("DATA_DIR", "/data"))
-    encoded = os.environ.pop("NIM_BOOTSTRAP_B64", None)
+    encoded = read_seed_environment()
     try:
         created = initialize(data_dir, encoded)
     except Exception as exc:
