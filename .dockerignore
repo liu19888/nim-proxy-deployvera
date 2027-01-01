@@ -1,0 +1,7 @@
+.git
+.env
+*.key
+*credentials*
+*seed*
+data
+__pycache__
